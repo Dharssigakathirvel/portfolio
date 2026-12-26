@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { name: "About",        href: "#about" },
-  { name: "Skills",       href: "#skills" },
-  { name: "Projects",     href: "#projects" },
-  { name: "Academic",     href: "#academic" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Academic", href: "#academic" },
   { name: "Achievements", href: "#achievements" },
-  { name: "Journey",      href: "#journey" },
-  { name: "Contact",      href: "#contact" },
+  { name: "Journey", href: "#journey" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -17,12 +17,14 @@ export default function Navbar() {
   return (
     <nav className="dh-nav">
       <div className="dh-nav__inner">
-        <span className="dh-nav__logo">Dharssiga.eee ⚡</span>
+        <span className="dh-nav__logo">Dharssiga K. ⚡</span>
 
         {/* Desktop */}
         <div className="dh-nav__links">
           {links.map((l) => (
-            <a key={l.name} href={l.href}>{l.name}</a>
+            <a key={l.name} href={l.href}>
+              {l.name}
+            </a>
           ))}
         </div>
 

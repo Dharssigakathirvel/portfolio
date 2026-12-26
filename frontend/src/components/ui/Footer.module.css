@@ -1,0 +1,17 @@
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  background: var(--surface);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.copy { font-size: 0.85rem; color: var(--muted); }
+
+.stack { display: flex; gap: 0.5rem; flex-wrap: wrap; }

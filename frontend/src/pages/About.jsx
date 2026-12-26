@@ -1,10 +1,5 @@
 import { motion } from "framer-motion";
-
-const cards = [
-  { icon: "⚡", title: "Embedded Systems", sub: "Arduino · ESP32 · Sensors · PIC" },
-  { icon: "🔌", title: "IoT",              sub: "Smart Devices · Monitoring · Dashboards" },
-  { icon: "💻", title: "Full Stack",        sub: "React · Node.js · Express · MongoDB" },
-];
+import { aboutHighlights, aboutIntro } from "../data/about";
 
 export default function About() {
   return (
@@ -13,13 +8,13 @@ export default function About() {
       <h2 className="dh-section-title">About Me</h2>
 
       <p style={{ color: "var(--text-dim)", fontSize: "1.05rem", lineHeight: 1.8, maxWidth: 640 }}>
-        As an Electrical and Electronics Engineering student who enjoys bringing ideas to life that traverses thru circuits and code. I like providing a simple solution for the complex real world problems with the product where hardware and software work together.
+        {aboutIntro}
       </p>
 
       <div className="dh-about__grid">
-        {cards.map((c, i) => (
+        {aboutHighlights.map((c, i) => (
           <motion.div
-            key={i}
+            key={c.id}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

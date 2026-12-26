@@ -1,0 +1,1011 @@
+/* ── Dharssiga's Academy · Enchanted Atlas & Golden-Hour Grounds (Scoped .ea-* / .dw-*) ── */
+.dw-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #231b14;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+.dw-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dw-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dw-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #211a14;
+  color: #f3ead8;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ENCHANTED PARCHMENT ATLAS (.ea-*)
+   ═══════════════════════════════════════════════════════ */
+.ea-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 76px 20px 24px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(212, 168, 83, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 78%, rgba(64, 96, 145, 0.16), transparent 48%),
+    linear-gradient(160deg, #1b1713 0%, #26201a 50%, #171411 100%);
+  overflow: hidden;
+}
+
+/* Subtle drifting golden parchment dust particles */
+.ea-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ea-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f3d28c;
+  opacity: 0.45;
+  box-shadow: 0 0 10px rgba(243, 210, 140, 0.65);
+  animation: eaFloat 7s ease-in-out infinite;
+}
+.ea-mote--1 { top: 18%; left: 12%; }
+.ea-mote--2 { top: 28%; right: 14%; animation-delay: 1.4s; }
+.ea-mote--3 { bottom: 20%; left: 18%; animation-delay: 2.2s; }
+.ea-mote--4 { bottom: 32%; right: 9%; animation-delay: 0.8s; }
+.ea-mote--5 { top: 12%; left: 52%; width: 4px; height: 4px; animation-delay: 3s; }
+@keyframes eaFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.25; }
+  50% { transform: translateY(-16px); opacity: 0.68; }
+}
+
+.ea-topbar {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  z-index: 30;
+}
+
+.ea-topbar--end,
+.dw-topbar--end {
+  justify-content: flex-end;
+}
+
+.ea-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.48rem 0.92rem 0.48rem 0.72rem;
+  border-radius: 12px;
+  background: rgba(16, 15, 14, 0.9);
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  color: #f6ebd4;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+.ea-brand__icon {
+  color: #d4a853;
+}
+.ea-brand__title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.ea-brand__sub {
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8b691;
+}
+
+.ea-topbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ea-grounds-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  background: linear-gradient(135deg, #273e61, #1b2d47);
+  color: #f8eed9;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.ea-grounds-btn:hover {
+  transform: translateY(-1px);
+  border-color: #e8c77a;
+  background: linear-gradient(135deg, #324f7c, #223857);
+}
+
+.ea-return-link {
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  background: rgba(16, 15, 14, 0.88);
+  color: #e8dec8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s, color 0.16s;
+}
+.ea-return-link:hover {
+  border-color: #d4a853;
+  color: #fff;
+}
+
+/* Aged Parchment Atlas Card */
+.ea-parchment {
+  position: relative;
+  width: min(1000px, 100%);
+  max-height: calc(100vh - 96px);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.95rem 1.25rem 0.78rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #f2e5c6 0%, #e4d1a9 62%, #cdb484 100%);
+  border: 2px solid #7d6038;
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.65),
+    inset 0 0 60px rgba(102, 74, 36, 0.28);
+  color: #3a2b18;
+}
+
+.ea-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #7d6038;
+  border-style: solid;
+  pointer-events: none;
+}
+.ea-corner--tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+.ea-corner--tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+.ea-corner--bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+.ea-corner--br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+.ea-heading {
+  text-align: center;
+  margin-bottom: 0.35rem;
+}
+.ea-heading__eyebrow {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: #755832;
+}
+.ea-heading__title {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: #2c1f10;
+  letter-spacing: 0.04em;
+}
+
+.ea-map-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 580;
+  max-height: calc(100vh - 260px);
+}
+.ea-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ea-route-idle {
+  opacity: 0.25;
+  transition: opacity 0.2s;
+}
+.ea-route-active {
+  opacity: 0.95;
+  animation: eaDash 1.4s linear infinite;
+}
+@keyframes eaDash {
+  to { stroke-dashoffset: -34; }
+}
+
+/* Interactive Wax-Seal Destination Pins */
+.ea-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.18s ease;
+}
+.ea-pin:hover,
+.ea-pin.is-hovered,
+.ea-pin:focus-visible {
+  transform: translate(-50%, -55%) scale(1.06);
+  outline: none;
+  z-index: 6;
+}
+.ea-pin__seal {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3d3124, #1c1610);
+  border: 2px solid #d4a853;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(32, 22, 10, 0.42);
+}
+.ea-pin__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  opacity: 0.28;
+  animation: eaPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes eaPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.2; }
+  50% { transform: scale(1.22); opacity: 0.46; }
+}
+.ea-pin__label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(247, 237, 212, 0.94);
+  border: 1px solid rgba(112, 84, 46, 0.45);
+  box-shadow: 0 4px 12px rgba(42, 30, 14, 0.22);
+  text-align: left;
+  white-space: nowrap;
+}
+.ea-pin__name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2b1e10;
+  line-height: 1.15;
+}
+.ea-pin__sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #6b4e2b;
+  line-height: 1.15;
+}
+
+.ea-footer-hint {
+  margin: 0.5rem 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.94rem;
+  color: #4f3a20;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════
+   3D ACADEMY GROUNDS HUD & PROFESSIONAL CHARCOAL PANELS (.dw-*)
+   ═══════════════════════════════════════════════════════ */
+.dw-topbar {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 50;
+}
+.dw-topbar--end {
+  justify-content: flex-end;
+}
+.dw-topbar__actions {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dw-brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.48rem 0.92rem 0.48rem 0.72rem;
+  border-radius: 12px;
+  background: rgba(15, 16, 20, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 83, 0.34);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}
+.dw-brand__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d4a853;
+}
+.dw-brand__title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f4ecdb;
+  line-height: 1.15;
+}
+.dw-brand__sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c7b694;
+}
+
+.dw-classic-link {
+  padding: 0.5rem 0.92rem;
+  border-radius: 999px;
+  background: rgba(15, 16, 20, 0.88);
+  border: 1px solid rgba(212, 168, 83, 0.32);
+  color: #eee5d3;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.dw-classic-link:hover {
+  border-color: #d4a853;
+  color: #fff;
+}
+
+/* Persistent top-right Map / Atlas shortcut icon */
+.dw-map-shortcut {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 16, 20, 0.92);
+  border: 1px solid rgba(212, 168, 83, 0.48);
+  color: #e8c77a;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+}
+.dw-map-shortcut:hover {
+  background: #233857;
+  border-color: #f0d391;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Compact 3D Ground Destination Markers */
+.dw-marker-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+.dw-map-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: 210px;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(16, 17, 22, 0.9);
+  border: 1px solid rgba(212, 168, 83, 0.42);
+  color: #f5ecda;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+  transition: transform 0.16s ease, border-color 0.16s ease, border-radius 0.16s ease;
+}
+.dw-map-marker:hover,
+.dw-map-marker.is-hovered {
+  transform: translate(-50%, -108%) scale(1.04);
+  border-color: #e8c77a;
+  border-radius: 12px;
+}
+.dw-map-marker__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+}
+.dw-map-marker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.dw-map-marker__name {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f6eedc;
+}
+.dw-map-marker__desc {
+  display: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.76rem;
+  color: #d6c5a3;
+}
+.dw-map-marker:hover .dw-map-marker__desc,
+.dw-map-marker.is-hovered .dw-map-marker__desc {
+  display: block;
+}
+
+/* Movable Charcoal Professional Window (deep blue + warm gold highlights) */
+.dw-interior-card {
+  position: fixed;
+  right: 22px;
+  top: 72px;
+  width: 334px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(15, 16, 20, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 168, 83, 0.32);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.62);
+  z-index: 40;
+  color: #f1ede4;
+  overflow: hidden;
+  user-select: text;
+}
+.dw-interior-card.is-dragging {
+  border-color: #d4a853;
+}
+.dw-drag-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.54rem 0.84rem;
+  background: linear-gradient(90deg, #1b283f, #181a20);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.24);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+.dw-drag-bar.is-dragging { cursor: grabbing; }
+.dw-drag-bar__grip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e6d5b2;
+}
+.dw-drag-bar__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 168, 83, 0.12);
+  color: #f2dfb3;
+  border-radius: 999px;
+  padding: 0.18rem 0.52rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-panel-body {
+  padding: 1.05rem 1.15rem;
+  overflow-y: auto;
+  flex: 1;
+}
+.dw-interior-card__tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.38);
+  background: rgba(35, 56, 87, 0.45);
+  color: #e6c67c;
+  margin-bottom: 0.48rem;
+}
+.dw-interior-card__title {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #f6efe0;
+}
+.dw-interior-card__tagline {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #c2bcae;
+}
+.dw-interior-card__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.72rem 0.82rem;
+  border-radius: 10px;
+  background: rgba(30, 44, 68, 0.42);
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #ddd6c6;
+  margin-bottom: 0.9rem;
+}
+.dw-interior-card__icon {
+  flex-shrink: 0;
+  color: #d4a853;
+  margin-top: 2px;
+}
+
+.dw-return-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44rem;
+  padding: 0.62rem 1rem;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  background: #233b60;
+  color: #f7f0e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-return-btn:hover { background: #2c4a78; }
+.dw-secondary-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44rem;
+  padding: 0.56rem 1rem;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 168, 83, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e4d8c0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-secondary-btn:hover {
+  border-color: #d4a853;
+  color: #fff;
+}
+.dw-esc-hint {
+  margin-top: 0.44rem;
+  text-align: center;
+  font-size: 0.66rem;
+  color: #8f8a7f;
+}
+
+/* Bottom quick switcher bar */
+.dw-path-hud {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 25;
+  padding: 0 12px;
+}
+.dw-trail-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.38rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(15, 16, 20, 0.9);
+  border: 1px solid rgba(212, 168, 83, 0.32);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+.dw-trail-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.38rem 0.82rem;
+  background: transparent;
+  color: #e6decd;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-trail-chip:hover,
+.dw-trail-chip.is-active {
+  background: rgba(35, 59, 96, 0.72);
+  border-color: rgba(212, 168, 83, 0.45);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .ea-backdrop {
+    padding: 74px 10px 16px;
+  }
+  .ea-topbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .ea-brand__sub,
+  .dw-brand__sub {
+    display: none;
+  }
+  .ea-grounds-btn {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.7rem;
+  }
+  .ea-return-link {
+    padding: 0.44rem 0.68rem;
+    font-size: 0.7rem;
+  }
+  .ea-parchment {
+    width: 100%;
+    padding: 0.85rem 0.55rem 0.72rem;
+  }
+  .ea-backdrop {
+    padding: 72px 10px 14px;
+  }
+  .ea-topbar__actions {
+    gap: 0.35rem;
+  }
+  .ea-topbar--end,
+.dw-topbar--end {
+  justify-content: flex-end;
+}
+
+.ea-brand {
+    padding: 0.38rem 0.65rem 0.38rem 0.52rem;
+  }
+  .ea-brand__title {
+    font-size: 0.72rem;
+  }
+  .ea-pin__label {
+    padding: 0.18rem 0.42rem;
+  }
+  .ea-pin__name {
+    font-size: 0.66rem;
+  }
+  .ea-pin__sub {
+    display: none;
+  }
+  .ea-pin__seal {
+    width: 26px;
+    height: 26px;
+  }
+  .dw-interior-card {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    top: auto;
+    bottom: 14px;
+    max-height: 58vh;
+  }
+  .dw-trail-chip {
+    padding: 0.34rem 0.56rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* ── Stage 2 Interior Content Controls (Charcoal / Gold / Deep Blue) ── */
+.dw-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.dw-list-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e6c67c;
+}
+.dw-back-mini {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #d4a853;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-back-mini:hover { color: #fff; }
+.dw-detail-text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: #d8d1c2;
+}
+.dw-muted {
+  font-size: 0.7rem;
+  color: #a39b8b;
+}
+.dw-interior-card code {
+  font-size: 0.68rem;
+  background: rgba(212, 168, 83, 0.14);
+  color: #f0d79c;
+  padding: 0.08rem 0.3rem;
+  border-radius: 5px;
+}
+
+.dw-book-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.66rem;
+  padding: 0.56rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  background: rgba(30, 44, 68, 0.26);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.dw-book-row:hover {
+  border-color: #d4a853;
+  background: rgba(35, 56, 87, 0.5);
+}
+.dw-book-spine {
+  width: 12px;
+  height: 36px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.dw-book-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.dw-item-title {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #f6efe0;
+}
+.dw-item-sub {
+  font-size: 0.69rem;
+  color: #b4ab9a;
+}
+.dw-book-cover {
+  border-radius: 11px;
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  padding: 1.05rem 0.95rem;
+  color: #f8f2e4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 6px 0 0 rgba(0, 0, 0, 0.2);
+}
+.dw-book-cover__title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.dw-book-cover__author {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #ebd9b4;
+}
+
+.dw-eq-row {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.66rem;
+  border-radius: 10px;
+  background: rgba(30, 44, 68, 0.36);
+  border: 1px solid rgba(212, 168, 83, 0.22);
+}
+.dw-eq-caption {
+  font-size: 0.68rem;
+  color: #dfd0ae;
+  font-weight: 600;
+}
+.dw-vinyl-spin {
+  color: #d4a853;
+  animation: dwSpin 5s linear infinite;
+}
+@keyframes dwSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.dw-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.dw-eq-bars span {
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d4a853, #5b8ec9);
+  animation: dwWave 1.15s ease-in-out infinite;
+}
+.dw-eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+.dw-eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+.dw-eq-bars span:nth-child(4) { animation-delay: 0.45s; }
+.dw-eq-bars span:nth-child(5) { animation-delay: 0.2s; }
+@keyframes dwWave {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.dw-music-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+.dw-music-cat-btn {
+  border: 1px solid rgba(212, 168, 83, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e4d8c0;
+  border-radius: 999px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dw-music-cat-btn.is-active {
+  background: #233b60;
+  border-color: #d4a853;
+  color: #fff;
+}
+.dw-music-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.44rem;
+  padding: 0.68rem 0.76rem;
+  border-radius: 10px;
+  background: rgba(24, 30, 44, 0.56);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+}
+.dw-song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+.dw-song-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 168, 83, 0.18);
+  color: #f6efe0;
+  text-align: left;
+  cursor: pointer;
+}
+.dw-song-row.is-selected,
+.dw-song-row:hover {
+  background: rgba(35, 59, 96, 0.55);
+  border-color: #d4a853;
+}
+.dw-song-disc { color: #d4a853; flex-shrink: 0; }
+.dw-song-row__meta { display: flex; flex-direction: column; min-width: 0; }
+.dw-song-link { margin-left: auto; color: #d4a853; display: inline-flex; }
+
+.dw-celestial-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.22);
+}
+.dw-celestial-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 11px;
+  background: rgba(22, 34, 58, 0.65);
+  border: 1px solid rgba(212, 168, 83, 0.28);
+}
+.dw-celestial-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dw-poem-reader {
+  padding: 0.82rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(24, 30, 44, 0.62);
+  border: 1px solid rgba(212, 168, 83, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.dw-poem-title {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.02rem;
+  color: #f6efe0;
+}
+.dw-poem-author {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: #e6c67c;
+}
+.dw-poem-body {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #ebe4d5;
+}
