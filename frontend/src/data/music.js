@@ -1,9 +1,4 @@
-/**
- * Dharssiga's Music School — Editable Playlist Categories
- *
- * NOTE: No copyrighted audio files are bundled and nothing autoplays.
- * Add optional external listening URLs (Spotify / YouTube) anytime below.
- */
+
 
 export const musicCategories = [
   {

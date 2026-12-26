@@ -13,12 +13,12 @@ export const books = [
     id: "men-are-from-mars-women-are-from-venus",
     title: "Men Are from Mars, Women Are from Venus",
     author: "John Gray",
-    coverColor: "#c94f59",
-    accentColor: "#f3c669",
-    coverImage: "",
+    coverColor: "#13a348",
+    accentColor: "#ffde9d",
+    coverImage: "/public/book1.jpg",
     description:
       "A relationship psychology book exploring communication styles and emotional differences between men and women to encourage empathy and understanding.",
-    review: "",
+    review: "A book that connects the dots of psychology with the 2 different worlds of men and women",
   },
   {
     id: "wings-of-fire",

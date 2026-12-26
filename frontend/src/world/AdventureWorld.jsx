@@ -248,7 +248,7 @@ export default function AdventureWorld() {
                       <div className="dw-eq-bars">
                         <span /><span /><span /><span /><span />
                       </div>
-                      <span className="dw-eq-caption">No autoplay · Select any track</span>
+                      <span className="dw-eq-caption">Select any track</span>
                     </div>
 
                     <div className="dw-music-cats">
@@ -309,7 +309,7 @@ export default function AdventureWorld() {
 
                       {selectedSongId && (
                         <p className="dw-detail-text dw-muted">
-                          Selected track noted — no audio autoplays here. Add an optional Spotify/YouTube link inside <code>src/data/music.js</code>.
+                          
                         </p>
                       )}
 
