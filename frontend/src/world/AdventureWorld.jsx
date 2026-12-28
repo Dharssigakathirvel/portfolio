@@ -194,16 +194,43 @@ export default function AdventureWorld() {
                       >
                         <ArrowLeft size={12} /> Back to Bookshelf
                       </button>
-                      <div
-                        className="dw-book-cover"
-                        style={{
-                          background: `linear-gradient(145deg, ${selectedBook.coverColor || "#5c3a21"}, #171512)`,
-                          borderColor: selectedBook.accentColor || "#d4a853",
-                        }}
-                      >
-                        <span className="dw-book-cover__title">{selectedBook.title}</span>
-                        <span className="dw-book-cover__author">{selectedBook.author}</span>
-                      </div>
+                      
+<div
+  className="dw-book-cover"
+  style={{
+    background: selectedBook.coverImage
+      ? "#171512"
+      : `linear-gradient(145deg, ${selectedBook.coverColor || "#5c3a21"}, #171512)`,
+    borderColor: selectedBook.accentColor || "#d4a853",
+    overflow: "hidden",
+    padding: selectedBook.coverImage ? 0 : undefined,
+  }}
+>
+  {selectedBook.coverImage ? (
+    <img
+      src={selectedBook.coverImage}
+      alt={`${selectedBook.title} book cover`}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        maxHeight: "300px",
+        objectFit: "contain",
+        borderRadius: "inherit",
+      }}
+    />
+  ) : (
+    <>
+      <span className="dw-book-cover__title">
+        {selectedBook.title}
+      </span>
+      <span className="dw-book-cover__author">
+        {selectedBook.author}
+      </span>
+    </>
+  )}
+</div>
+
                       <p className="dw-detail-text">{selectedBook.description}</p>
                       <div className="dw-interior-card__note" style={{ marginBottom: 0 }}>
                         <BookOpen size={14} className="dw-interior-card__icon" />
